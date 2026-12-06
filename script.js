@@ -1,0 +1,10 @@
+const toggle=document.querySelector('.menu-toggle');
+const nav=document.querySelector('.nav');
+toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
+document.querySelector('#contact-form').addEventListener('submit',event=>{event.preventDefault();const data=new FormData(event.currentTarget);const subject=encodeURIComponent(data.get('subject'));const body=encodeURIComponent(`From: ${data.get('name')} (${data.get('email')})\n\n${data.get('message')}`);location.href=`mailto:ajitpagar065@gmail.com?subject=${subject}&body=${body}`});
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(node=>revealObserver.observe(node));
+const progress=document.querySelector('.progress');
+const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%'};
+addEventListener('scroll',updateProgress,{passive:true});updateProgress();
